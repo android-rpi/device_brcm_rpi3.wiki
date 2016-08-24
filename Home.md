@@ -21,11 +21,18 @@ Currently mesa3d vc4 build is supporting only HAL_PIXEL_FORMAT_BGRA_8888.
 Then, apply following patch under frameworks/native.
 
     opengl/libs/EGL/eglApi.cpp
-    @@ line 472 @@ EGLSurface eglCreateWindowSurface(  EGLDisplay dpy, EGLConfig config,
+    @@ line 478 @@ EGLSurface eglCreateWindowSurface(  EGLDisplay dpy, EGLConfig config,
                  // alpha-channel requested, there's really only one suitable format
     -            format = HAL_PIXEL_FORMAT_RGBA_8888;
     +            format = HAL_PIXEL_FORMAT_BGRA_8888;
              } else {
+    @@ line 1843 @@ EGLClientBuffer eglCreateNativeClientBufferANDROID(const EGLint *attrib_list)
+             if (alpha_size == 8) {
+    -            format = HAL_PIXEL_FORMAT_RGBA_8888;
+    +            format = HAL_PIXEL_FORMAT_BGRA_8888;
+             } else {
+
+
 
 It is a simplified version of android-x86 patch : https://sourceforge.net/p/android-x86/frameworks_native/ci/ea788ff0c6ca445fc8e7f634cd19ec9bca738830
 
