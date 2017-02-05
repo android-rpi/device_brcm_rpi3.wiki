@@ -1,5 +1,6 @@
 ### Bluetooth HCI time-out error
 Try applying following patch under hardware/broadcom/libbt.
+From https://github.com/android-rpi/device_brcm_rpi3/issues/36
 
     +++ b/src/hardware.c
     @@ Line 232 @@
