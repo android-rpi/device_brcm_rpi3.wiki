@@ -13,7 +13,6 @@ Apply following patch under hardware/interfaces.
 
 
 ### Limit SurfaceSize in com.android.server.wm.DisplayContent
-
 Since rpi3 max texture size is 2048x2048,
 
 Apply following patch under frameworks/base.
@@ -23,3 +22,24 @@ Apply following patch under frameworks/base.
          mSurfaceSize = Math.max(mBaseDisplayHeight, mBaseDisplayWidth) * 2;
     +    if (mSurfaceSize > 2048) mSurfaceSize = 2048;
          final SurfaceControl.Builder b = mService.makeSurfaceBuilder(mSession)
+
+
+### Use GuidedActionEditText for TvSettings Wifi password input
+To enable Keyboard enter-key,
+
+Apply following patch under packages/apps/TvSettings
+
+    Settings/res/layout/setup_password_item.xml
+    @@ line 35
+    -   <EditText
+    +   <android.support.v17.leanback.widget.GuidedActionEditText
+            android:id="@+id/guidedactions_item_title"
+            style="@style/Setup.Action.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:imeOptions="actionNext|flagNoExtractUi"
+            android:inputType="text">
+    -   </EditText>
+    +   </android.support.v17.leanback.widget.GuidedActionEditText>
