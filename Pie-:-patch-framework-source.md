@@ -10,7 +10,7 @@ Apply following patch under hardware/interfaces.
     +    usleep(1000);
          // free the local handles
          mHal->freeBuffers(buffers);
-
+<br>
 
 ### Limit SurfaceSize in com.android.server.wm.DisplayContent
 Since rpi3 max texture size is 2048x2048,
@@ -22,10 +22,10 @@ Apply following patch under frameworks/base.
          mSurfaceSize = Math.max(mBaseDisplayHeight, mBaseDisplayWidth) * 2;
     +    if (mSurfaceSize > 2048) mSurfaceSize = 2048;
          final SurfaceControl.Builder b = mService.makeSurfaceBuilder(mSession)
+<br>
 
-
-### Use GuidedActionEditText for TvSettings Wifi password input
-To enable Keyboard enter-key,
+### Use GuidedActionEditText for TvSettings password input
+To enable Keyboard enter-key for Wifi password entrance,
 
 Apply following patch under packages/apps/TvSettings
 
