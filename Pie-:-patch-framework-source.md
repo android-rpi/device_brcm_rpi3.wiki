@@ -1,5 +1,5 @@
 ### Put delay in android.hardware.graphics.allocator
-Until android.hardware.graphics.mapper retain the buffer.
+Until android.hardware.graphics.mapper retain the buffer,
 
 Apply following patch under hardware/interfaces.
 
