@@ -40,6 +40,6 @@ Apply following patch under packages/apps/TvSettings
             android:focusable="true"
             android:gravity="center_vertical"
             android:imeOptions="actionNext|flagNoExtractUi"
-            android:inputType="text">
+    +       android:inputType="text" />
+    -       android:inputType="text">
     -   </EditText>
-    +   </android.support.v17.leanback.widget.GuidedActionEditText>
