@@ -1,5 +1,5 @@
 ### Bluetooth HCI time-out error
-Try applying following patch under hardware/broadcom/
+Try applying following patch under hardware/broadcom/libbt
 
     +++ b/src/hardware.c
     @@ Line 232 @@
